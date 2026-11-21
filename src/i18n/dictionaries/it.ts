@@ -42,7 +42,7 @@ export const it: Dictionary = {
   experience: {
     eyebrow: "Esperienza",
     title: "Percorso professionale",
-    description: "Ruoli full stack in Svizzera e in Italia dal 2022.",
+    description: "Ruoli full stack orientati al backend in Svizzera e in Italia dal 2022.",
     present: "Oggi",
     technologies: "Tecnologie",
   },

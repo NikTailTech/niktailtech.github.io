@@ -21,7 +21,8 @@ export const person: Person = {
   name: "Nicholas Codazzi",
   givenName: "Nicholas",
   familyName: "Codazzi",
-  jobTitle: "Full Stack Developer",
+  // Site positioning headline; keep the CV PDF aligned when it is next exported.
+  jobTitle: "Backend-leaning Full Stack Engineer",
   githubUsername: "NikTailTech",
   email: "codazzi.nicholas03@gmail.com",
   location: {
@@ -32,6 +33,7 @@ export const person: Person = {
   languages: [
     { name: "Italian", code: "it", level: "Native" },
     { name: "English", code: "en", level: "C1" },
+    // TODO(user): add German (code + CEFR level) here and in cv.it.ts when confirmed.
   ],
 };
 
@@ -48,39 +50,38 @@ export const cvDocument: CvDocument = {
 };
 
 export const hero = {
-  stack: "TypeScript, Next.js and PHP",
+  stack: "TypeScript, PostgreSQL, Docker & Kubernetes",
   valueProposition:
-    "I design and ship web applications end to end, from Figma to production, with the infrastructure to keep them reliable.",
+    "Builds data-driven web systems end to end and runs them outside localhost. Based in Ticino, Switzerland. Works in Italian and English.",
+  // TODO(user): confirm citizenship / work-permit wording before changing this line.
   workAuthorization: "No visa sponsorship required",
-  openTo: "Open to Full Stack roles in Switzerland or remote (EU)",
+  // TODO(user): confirm notice period and whether remote-EU should stay on this line.
+  openTo: "Open to mid-level backend, platform, or full-stack roles in Switzerland (Ticino, Zug, Zurich)",
 };
 
 export const glance: { areas: FocusArea[]; also: string } = {
   areas: [
     {
-      title: "Full Stack web",
-      description: "Next.js, React and TypeScript front ends; Node.js and PHP (5 to 8+) back ends.",
+      title: "Core",
+      description:
+        "TypeScript/Node.js, PostgreSQL + Prisma, Docker + self-hosted Kubernetes (k3s) + Linux, Next.js/React.",
     },
     {
-      title: "Databases and APIs",
-      description: "PostgreSQL, SQL and Prisma; REST and SOAP integrations.",
-    },
-    {
-      title: "DevOps and self-hosting",
-      description: "Docker, Kubernetes and Linux; CI/CD with GitHub Actions; a Proxmox homelab.",
+      title: "Also",
+      description:
+        "CI/CD (GitHub Actions), REST/SOAP integrations, Figma-to-code, PHP (legacy maintenance).",
     },
   ],
-  also: "Also: Web3, 3D Modeling, Graphic Design",
+  also: "Side practice: Solidity/NFT, Blender/Fusion 360, Adobe suite, Three.js.",
 };
 
 export const about = {
-  title: "From Figma to Production",
-  subtitle: "I take a feature from the first layout to the server it runs on.",
+  title: "Data, APIs, and deploys",
+  subtitle: "Backend-leaning full stack: TypeScript systems that leave localhost.",
   paragraphs: [
-    "I'm a Full Stack Developer based in Ticino. I like owning a feature end to end: the layout in Figma, the React or Next.js interface, the API and database behind it, and the deploy that puts it in front of users.",
-    "At Franklin Switzerland I took the company's new website from Figma to production, and I maintain its existing PHP site: automations, patches and security fixes. Before that I spent over two years at SL Technology building and maintaining PHP web applications, working directly with clients on their requirements.",
-    "I care about how software behaves once it's live, so I run my own projects in Docker on a Proxmox and Kubernetes homelab. That's where I learn the infrastructure side without risking production.",
-    "Outside work I do graphic design, 3D modeling and 3D printing.",
+    "I'm a backend-leaning full stack engineer based in Ticino. I build data-driven web systems in TypeScript and Node.js, model them in PostgreSQL with Prisma, and run them with Docker — including on a self-hosted Kubernetes (k3s) and Proxmox homelab, not only on a laptop.",
+    "At Franklin Switzerland I build internal applications, PHP automations and CMS/CRM integrations for an international English-speaking team, and I shipped the company website from Figma to production in Next.js. Before that I spent over two years at SL Technology designing relational databases and customizing PHP backends while gathering requirements directly with clients.",
+    "I work in Italian and English. Side practice in Solidity, 3D modeling and graphic design stays secondary to the backend and platform work I want to be hired for.",
   ],
 };
 
@@ -280,7 +281,7 @@ export const projects: Project[] = [
 
 export const contact = {
   heading: "Let’s talk",
-  body: "Hiring for a Full Stack or PHP role in Switzerland or remote? Email is the fastest way to reach me; LinkedIn works too.",
+  body: "Hiring for a mid-level backend, platform, or full-stack role in Switzerland (Ticino, Zug, Zurich)? Email is the fastest way to reach me; LinkedIn works too.",
   mailtoSubject: "Professional inquiry — portfolio",
   mailtoBody: `Hi Nicholas,
 
@@ -296,25 +297,29 @@ Best regards,
 
 export const seo: Seo = {
   siteUrl: "https://niktailtech.github.io",
-  title: "Nicholas Codazzi – Full Stack Developer (TypeScript, PHP)",
+  title: "Nicholas Codazzi – Backend-leaning Full Stack",
   description:
-    "Full Stack Developer in Ticino, Switzerland. I build web apps end to end with TypeScript, React, Next.js, PHP and PostgreSQL, from Figma to production.",
+    "Backend-leaning full stack engineer in Ticino. TypeScript/Node, PostgreSQL, Docker and self-hosted Kubernetes (k3s); open to roles in Switzerland.",
   keywords: [
     "Nicholas Codazzi",
-    "Full Stack Developer",
-    "Full Stack Developer Ticino",
-    "PHP Developer",
-    "Next.js Developer",
+    "Backend Engineer",
+    "Platform Engineer",
+    "Full Stack Engineer Ticino",
     "TypeScript",
-    "React",
+    "Node.js",
     "PostgreSQL",
+    "Docker",
+    "Kubernetes",
+    "Next.js",
+    "Zug",
+    "Zurich",
     "Lugano",
   ],
   ogImage: {
     src: "/images/og-image.png",
     width: 1200,
     height: 630,
-    alt: "Nicholas Codazzi, Full Stack Developer: TypeScript, Next.js, PHP. Ticino, Switzerland.",
+    alt: "Nicholas Codazzi, Backend-leaning Full Stack Engineer: TypeScript, PostgreSQL, Docker, Kubernetes. Ticino, Switzerland.",
   },
   locale: "en_US",
 };

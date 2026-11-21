@@ -11,38 +11,37 @@ export const cvIt: CvTranslation = {
     en: { name: "Inglese", level: "C1" },
   },
   hero: {
-    stack: "TypeScript, Next.js e PHP",
+    stack: "TypeScript, PostgreSQL, Docker e Kubernetes",
     valueProposition:
-      "Progetto e rilascio applicazioni web end to end, da Figma alla produzione, con l'infrastruttura che le mantiene affidabili.",
+      "Progetta sistemi web data-driven end to end e li fa girare fuori da localhost. Base in Ticino, Svizzera. Lavora in italiano e in inglese.",
+    // TODO(user): allineare al wording confermato su permesso di lavoro / cittadinanza.
     workAuthorization: "Nessuna sponsorizzazione del visto necessaria",
-    openTo: "Disponibile per ruoli Full Stack in Svizzera o da remoto (UE)",
+    // TODO(user): confermare preavviso e se mantenere il remoto UE.
+    openTo:
+      "Disponibile per ruoli mid-level backend, platform o full-stack in Svizzera (Ticino, Zug, Zurigo)",
   },
   glance: {
     areas: [
       {
-        title: "Full Stack web",
+        title: "Core",
         description:
-          "Front end in Next.js, React e TypeScript; back end in Node.js e PHP (dalla 5 alla 8+).",
+          "TypeScript/Node.js, PostgreSQL + Prisma, Docker + Kubernetes self-hosted (k3s) + Linux, Next.js/React.",
       },
       {
-        title: "Database e API",
-        description: "PostgreSQL, SQL e Prisma; integrazioni REST e SOAP.",
-      },
-      {
-        title: "DevOps e self-hosting",
-        description: "Docker, Kubernetes e Linux; CI/CD con GitHub Actions; un homelab Proxmox.",
+        title: "Anche",
+        description:
+          "CI/CD (GitHub Actions), integrazioni REST/SOAP, Figma-to-code, PHP (manutenzione legacy).",
       },
     ],
-    also: "Inoltre: Web3, Modellazione 3D, Graphic Design",
+    also: "Pratica laterale: Solidity/NFT, Blender/Fusion 360, suite Adobe, Three.js.",
   },
   about: {
-    title: "Da Figma alla produzione",
-    subtitle: "Porto una funzionalità dal primo layout fino al server su cui gira.",
+    title: "Dati, API e deploy",
+    subtitle: "Full stack orientato al backend: sistemi TypeScript che escono da localhost.",
     paragraphs: [
-      "Sono un Full Stack Developer con base in Ticino. Mi piace seguire una funzionalità dall'inizio alla fine: il layout in Figma, l'interfaccia in React o Next.js, le API e il database dietro, e il deploy che la porta davanti agli utenti.",
-      "In Franklin Switzerland ho portato il nuovo sito aziendale da Figma alla produzione e mantengo il sito PHP esistente: automazioni, patch e correzioni di sicurezza. Prima ho lavorato per più di due anni in SL Technology, sviluppando e mantenendo applicazioni web in PHP e lavorando direttamente con i clienti sui loro requisiti.",
-      "Mi interessa come si comporta il software una volta online, quindi faccio girare i miei progetti in Docker su un homelab Proxmox e Kubernetes. È lì che imparo la parte infrastrutturale senza mettere a rischio la produzione.",
-      "Fuori dal lavoro mi occupo di graphic design, modellazione 3D e stampa 3D.",
+      "Sono un ingegnere full stack orientato al backend, con base in Ticino. Costruisco sistemi web data-driven in TypeScript e Node.js, li modello in PostgreSQL con Prisma e li faccio girare con Docker — anche su un homelab Kubernetes (k3s) e Proxmox self-hosted, non solo sul laptop.",
+      "In Franklin Switzerland sviluppo applicazioni interne, automazioni PHP e integrazioni CMS/CRM in un team internazionale in inglese, e ho portato il sito aziendale da Figma alla produzione in Next.js. Prima ho lavorato per più di due anni in SL Technology, progettando database relazionali e personalizzando backend PHP raccogliendo i requisiti direttamente con i clienti.",
+      "Lavoro in italiano e in inglese. La pratica laterale in Solidity, modellazione 3D e graphic design resta secondaria rispetto al lavoro backend e platform per cui voglio essere assunto.",
     ],
   },
   skillTiers: {
@@ -144,7 +143,7 @@ export const cvIt: CvTranslation = {
   },
   contact: {
     heading: "Parliamone",
-    body: "Cerchi un profilo Full Stack o PHP in Svizzera o da remoto? L'email è il modo più rapido per contattarmi; va bene anche LinkedIn.",
+    body: "Cerchi un profilo mid-level backend, platform o full-stack in Svizzera (Ticino, Zug, Zurigo)? L'email è il modo più rapido per contattarmi; va bene anche LinkedIn.",
     mailtoSubject: "Contatto dal portfolio",
     mailtoBody: `Ciao Nicholas,
 
@@ -158,10 +157,11 @@ Un saluto,
 `,
   },
   seo: {
-    title: "Nicholas Codazzi – Full Stack Developer (TypeScript, PHP)",
+    title: "Nicholas Codazzi – Full stack orientato al backend",
     description:
-      "Full Stack Developer in Ticino, Svizzera. Sviluppo applicazioni web end to end con TypeScript, React, Next.js, PHP e PostgreSQL, da Figma alla produzione.",
-    ogImageAlt: "Nicholas Codazzi, Full Stack Developer: TypeScript, Next.js, PHP. Ticino, Svizzera.",
+      "Full stack orientato al backend in Ticino. TypeScript/Node, PostgreSQL, Docker e Kubernetes (k3s) self-hosted; aperto a ruoli in Svizzera.",
+    ogImageAlt:
+      "Nicholas Codazzi, full stack orientato al backend: TypeScript, PostgreSQL, Docker, Kubernetes. Ticino, Svizzera.",
     locale: "it_CH",
   },
 };
