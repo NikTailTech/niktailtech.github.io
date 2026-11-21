@@ -144,14 +144,14 @@ export const experience: ExperienceItem[] = [
     end: null,
     location: "Sorengo, Switzerland",
     context: "International team, working primarily in English.",
-    // TODO(user): add confirmed results (e.g. performance, leads, tool adoption, security fixes).
+    // TODO(user): add confirmed metrics (internal tool adoption, security fixes count, site performance or leads).
     bullets: [
-      "Took ownership of the company's new website end to end, from Figma layouts to production in React, Next.js, TypeScript and Tailwind CSS, with a focus on SEO, user profiling and lead generation.",
       "Built internal web applications, including tools that generate customized emails and QR codes.",
-      "Integrated CMS and CRM platforms and embedded forms, customizing their behavior through YAML modules and custom CSS.",
-      "Maintained the existing PHP website: implemented automations, applied patches, fixed security vulnerabilities and resolved technical issues.",
+      "Maintained the existing PHP website: automations, patches, security fixes and ongoing technical support.",
+      "Integrated CMS and CRM platforms and embedded forms, customizing behavior through YAML modules and custom CSS.",
+      "Shipped the company website from Figma to production in React, Next.js, TypeScript and Tailwind CSS.",
     ],
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PHP", "Figma", "YAML"],
+    technologies: ["PHP", "Next.js", "React", "TypeScript", "Tailwind CSS", "YAML", "Figma"],
   },
   {
     id: "sl-technology",
@@ -160,14 +160,14 @@ export const experience: ExperienceItem[] = [
     start: "2023-02",
     end: "2025-05",
     location: "Crema, Italy",
-    // TODO(user): add confirmed results (e.g. number of applications or clients maintained, performance gains).
+    // TODO(user): add confirmed metrics (applications or clients maintained, performance or efficiency gains).
     bullets: [
-      "Developed and maintained web applications and websites for business process management, tailored to the needs of different organizations, in PHP, JavaScript, HTML, CSS and Bootstrap 4/5.",
-      "Analyzed, designed and managed relational databases to keep data well organized and queries efficient.",
-      "Worked directly with clients to gather requirements, propose technical solutions and troubleshoot business and IT issues, improving system performance and operational efficiency.",
-      "Extended applications by implementing and customizing plugins and third-party libraries.",
+      "Analyzed, designed and managed relational databases so data stayed organized and queries stayed efficient.",
+      "Gathered requirements directly with clients, proposed technical solutions and resolved business and IT issues in production.",
+      "Developed and maintained PHP web applications for business process management, extending them with plugins and third-party libraries.",
+      "Debugged and supported live systems across PHP backends and Bootstrap 4/5 front ends.",
     ],
-    technologies: ["PHP", "JavaScript", "HTML", "CSS", "Bootstrap", "SQL"],
+    technologies: ["PHP", "SQL", "JavaScript", "HTML", "CSS", "Bootstrap"],
   },
   {
     id: "zucchetti",
@@ -176,10 +176,11 @@ export const experience: ExperienceItem[] = [
     start: "2022-10",
     end: "2023-02",
     location: "Lodi, Italy",
+    // Short R&D placement (~4 months) including training; do not inflate scope.
     bullets: [
-      "Joined a Research and Development team after a two-month training in Java, JavaScript, SQL, T-SQL, Linux and concurrent programming.",
-      "Designed and built databases and user interfaces focused on a simple, intuitive user experience.",
-      "Collaborated with the team in an environment compliant with the ISO/IEC 27001 information security standard.",
+      "Joined an R&D team after a two-month training in Java, JavaScript, SQL, T-SQL, Linux and concurrent programming.",
+      "Designed databases and user interfaces with a focus on simple, usable flows.",
+      "Worked in an ISO/IEC 27001-compliant information security environment.",
     ],
     technologies: ["JavaScript", "SQL", "T-SQL", "Linux", "Java (training)"],
   },
