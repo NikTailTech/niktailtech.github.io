@@ -92,6 +92,44 @@ export function ProjectCard({ project, t }: { project: Project; t: Dictionary })
           </div>
         ) : null}
 
+        {project.dataModel ? (
+          <div className="mt-5">
+            <h4 className="font-mono text-[11px] uppercase tracking-[0.14em] text-fg-subtle">
+              {t.projects.dataModel}
+            </h4>
+            <p className="mt-2 text-sm leading-relaxed text-fg-muted">{project.dataModel}</p>
+          </div>
+        ) : null}
+
+        {project.diagram ? (
+          <div className="mt-5">
+            <h4 className="font-mono text-[11px] uppercase tracking-[0.14em] text-fg-subtle">
+              {t.projects.diagram}
+            </h4>
+            <pre className="mt-2 overflow-x-auto border border-border bg-bg-muted p-3 font-mono text-[11px] leading-relaxed text-fg-muted">
+              {project.diagram}
+            </pre>
+          </div>
+        ) : null}
+
+        {project.improvements && project.improvements.length > 0 ? (
+          <div className="mt-5">
+            <h4 className="font-mono text-[11px] uppercase tracking-[0.14em] text-fg-subtle">
+              {t.projects.improvements}
+            </h4>
+            <ul className="mt-2 space-y-1.5 text-sm text-fg-muted">
+              {project.improvements.map((item) => (
+                <li key={item} className="flex gap-2">
+                  <span className="text-accent-ink" aria-hidden>
+                    —
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+
         <ul className="mt-5 flex flex-wrap gap-2" aria-label={t.projects.stack}>
           {project.stack.map((tech) => (
             <li key={tech}>

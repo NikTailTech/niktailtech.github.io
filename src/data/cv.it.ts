@@ -89,19 +89,6 @@ export const cvIt: CvTranslation = {
     "iis-galilei": { qualification: "Diploma in Informatica", location: "Crema, Italia" },
   },
   projects: {
-    arischiogatti: {
-      outcome:
-        "Sito pubblico per un'associazione di Crema che si occupa di gatti in difficoltà, progettato e sviluppato end to end e donato.",
-      role: "Design e sviluppo full stack",
-      problem:
-        "L'associazione Arischiogatti di Crema accoglie gatti in difficoltà e trova loro una casa. Le serviva un sito pubblico con contenuti da aggiornare in autonomia.",
-      approach:
-        "Ho progettato il sito in Figma, sviluppato il front end in Next.js e TypeScript e configurato Drupal come CMS headless che fornisce i contenuti.",
-      result: "Online in produzione su arischiogatti.it, donato all'associazione.",
-      architecture: "Front end Next.js (React, TypeScript) → contenuti da Drupal headless (PHP)",
-      imageAlt:
-        "Home page di Arischiogatti: foto di un gatto tigrato dietro il titolo “Ogni zampa merita una seconda occasione” e un pulsante per conoscere i gatti",
-    },
     "crypto-tracker": {
       outcome:
         "Tracker di portafoglio self-hosted che trasforma le transazioni crypto in costo di carico, profitti e perdite e un report fiscale annuale.",
@@ -111,12 +98,18 @@ export const cvIt: CvTranslation = {
       approach:
         "Un motore di calcolo riprocessa le transazioni in ordine cronologico e costruisce i lotti secondo FIFO, LIFO o costo medio, alimentato dagli import CSV di Kraken e dal ticker pubblico dei prezzi di Kraken.",
       result:
-        "Confronto affiancato tra strategie, profitti e perdite realizzati e non realizzati, e un report fiscale annuale esportabile in CSV o JSON. Motore, import CSV e report fiscale hanno test Vitest.",
+        "Confronto affiancato tra strategie, profitti e perdite realizzati e non realizzati, e un report fiscale annuale esportabile in CSV o JSON. Motore, import CSV e report fiscale hanno test Vitest. Oggi limitato al CSV Kraken; non sostituisce una consulenza fiscale professionale.",
       decisions: [
         "Motore del costo di carico con FIFO, LIFO e costo medio, commissioni incluse",
         "decimal.js per ogni importo, così i calcoli monetari non usano mai la virgola mobile",
         "PostgreSQL come fonte di verità; i backup JSON sono solo un formato di scambio",
         "Prezzi salvati in CHF, EUR e USD; portafoglio valutato in CHF",
+      ],
+      dataModel:
+        "Le transazioni alimentano un registro di lotti. Il motore apre e chiude lotti con FIFO, LIFO o costo medio (commissioni nel costo). Prisma mappa lo schema PostgreSQL; Zod valida gli import; gli importi usano decimal.js. I prezzi sono in CHF, EUR e USD; il patrimonio è valutato in CHF.",
+      improvements: [
+        "Adapter di import per formati CSV di exchange diversi da Kraken.",
+        "Più casi Vitest sulle commissioni pagate in un asset diverso dal trade.",
       ],
       imageAlt:
         "Dashboard di Crypto Tracker con patrimonio totale, profitto, ROI, profitti e perdite realizzati e non realizzati e posizioni in CHF",
@@ -130,15 +123,40 @@ export const cvIt: CvTranslation = {
       approach:
         "Un modello a registro in cui ogni saldo è calcolato da transazioni e trasferimenti, mai salvato. Trasferimenti e conversioni EUR–CHF sono un'entità a sé, separata da entrate e spese.",
       result:
-        "Una dashboard con patrimonio netto che tiene conto del cambio e saldi per conto e busta, distribuibile con Docker Compose o su Kubernetes con health check e PostgreSQL persistente.",
+        "Una dashboard con patrimonio netto che tiene conto del cambio e saldi per conto e busta, distribuibile con Docker Compose o su Kubernetes self-hosted con health check e PostgreSQL persistente. Progetto personale; non un ledger di livello bancario.",
       decisions: [
         "Saldi basati sul registro: nessun totale salvato che possa andare fuori sincrono",
         "Importi salvati come Decimal(19,4) e gestiti con decimal.js",
         "Le conversioni EUR–CHF usano un cambio configurabile e non contano mai come entrata o spesa",
         "Build Next.js standalone con Docker Compose e manifest Kubernetes, con probe su /api/health",
       ],
+      dataModel:
+        "I conti contengono buste. Entrate e spese vanno su una busta. Trasferimenti e conversioni EUR–CHF sono un'entità separata e non contano mai come entrata o spesa. I saldi derivano dal registro, mai salvati come totali.",
+      diagram: `Conto (EUR | CHF)
+  └── Busta (Needs | Play | Investment | Savings)
+
+Entrata / spesa     →  registra su una busta
+Trasferimento / FX  →  entità separata (non entrata né spesa)
+Saldo               =  somma(movimenti)  // mai salvato`,
+      improvements: [
+        "Report più ricchi oltre i saldi per conto e busta in dashboard.",
+        "Documentazione operativa più chiara per Docker Compose e i manifest Kubernetes fuori da questo homelab.",
+      ],
       imageAlt:
         "Dashboard di Finance Tracker con i totali dei conti in EUR e CHF, ogni conto diviso in Needs, Play, Investment e Savings",
+    },
+    arischiogatti: {
+      outcome:
+        "Sito pubblico per un'associazione di Crema che si occupa di gatti in difficoltà, progettato e sviluppato end to end e donato.",
+      role: "Design e sviluppo full stack",
+      problem:
+        "L'associazione Arischiogatti di Crema accoglie gatti in difficoltà e trova loro una casa. Le serviva un sito pubblico con contenuti da aggiornare in autonomia.",
+      approach:
+        "Ho progettato il sito in Figma, sviluppato il front end in Next.js e TypeScript e configurato Drupal come CMS headless che fornisce i contenuti.",
+      result: "Online in produzione su arischiogatti.it, donato all'associazione.",
+      architecture: "Front end Next.js (React, TypeScript) → contenuti da Drupal headless (PHP)",
+      imageAlt:
+        "Home page di Arischiogatti: foto di un gatto tigrato dietro il titolo “Ogni zampa merita una seconda occasione” e un pulsante per conoscere i gatti",
     },
   },
   contact: {

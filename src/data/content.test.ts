@@ -117,8 +117,16 @@ describe("Italian translation", () => {
     for (const project of cv.projects) {
       const tr = cvIt.projects[project.id];
       expect(tr.decisions?.length ?? 0, project.id).toBe(project.decisions?.length ?? 0);
+      expect(tr.improvements?.length ?? 0, project.id).toBe(project.improvements?.length ?? 0);
       expect(Boolean(tr.architecture), project.id).toBe(Boolean(project.architecture));
+      expect(Boolean(tr.dataModel), project.id).toBe(Boolean(project.dataModel));
+      expect(Boolean(tr.diagram), project.id).toBe(Boolean(project.diagram));
     }
+    expect(cv.projects.map((p) => p.id)).toEqual([
+      "crypto-tracker",
+      "finance-tracker",
+      "arischiogatti",
+    ]);
     expect(cvIt.glance.areas.length).toBe(cv.glance.areas.length);
     for (const label of Object.keys(cvIt.skillLabels)) {
       expect([...cv.skillTiers.flatMap((t) => t.skills), ...cv.alsoOnCv, ...cv.experience.flatMap((e) => e.technologies)]).toContain(label);

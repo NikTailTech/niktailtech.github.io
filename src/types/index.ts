@@ -95,6 +95,12 @@ export interface Project {
   approach: string;
   result: string;
   decisions?: string[];
+  /** Short description of entities and how data flows */
+  dataModel?: string;
+  /** ASCII or plain-text diagram of the domain model */
+  diagram?: string;
+  /** Honest next steps or known limits, not invented roadmap metrics */
+  improvements?: string[];
   architecture?: string;
   image: ProjectImage;
   liveUrl?: string;
@@ -125,6 +131,9 @@ export interface CvTranslation {
       approach: string;
       result: string;
       decisions?: string[];
+      dataModel?: string;
+      diagram?: string;
+      improvements?: string[];
       architecture?: string;
       imageAlt: string;
     }

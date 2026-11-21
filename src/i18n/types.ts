@@ -71,6 +71,9 @@ export type Dictionary = {
     result: string;
     architecture: string;
     decisions: string;
+    dataModel: string;
+    diagram: string;
+    improvements: string;
     stack: string;
   };
   contact: {

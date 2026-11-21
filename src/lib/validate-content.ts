@@ -27,6 +27,9 @@ export const projectSchema = z.object({
   approach: nonEmpty,
   result: nonEmpty,
   decisions: z.array(nonEmpty).optional(),
+  dataModel: nonEmpty.optional(),
+  diagram: nonEmpty.optional(),
+  improvements: z.array(nonEmpty).optional(),
   architecture: nonEmpty.optional(),
   image: z.object({
     src: z.string().startsWith("/images/"),

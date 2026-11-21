@@ -199,6 +199,83 @@ export const education: EducationItem[] = [
 
 export const projects: Project[] = [
   {
+    id: "crypto-tracker",
+    name: "Crypto Tracker",
+    outcome:
+      "Self-hosted portfolio tracker that turns raw crypto transactions into cost basis, profit and loss, and a yearly tax report.",
+    role: "Personal project",
+    year: "2026",
+    // TODO(user): add a short demo GIF or video if available.
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Zod", "decimal.js", "Recharts", "Vitest"],
+    problem:
+      "Working out cost basis by hand breaks down once swaps, transfers, staking rewards and fees paid in other assets pile up, and the answer depends on the accounting method.",
+    approach:
+      "A cost-basis engine replays transactions in date order and builds lots under FIFO, LIFO or average cost, fed by Kraken CSV imports and Kraken's public price ticker.",
+    result:
+      "Side-by-side strategy comparison, realized and unrealized profit and loss, and a yearly tax report exported to CSV or JSON. The engine, CSV import and tax report have Vitest tests. Scoped to Kraken CSV today; not a substitute for professional tax advice.",
+    decisions: [
+      "Cost-basis engine with FIFO, LIFO and average cost, fees included in the basis",
+      "decimal.js for every amount, so money math never uses floating point",
+      "PostgreSQL as the source of truth; JSON backups are only an interchange format",
+      "Prices stored in CHF, EUR and USD; portfolio valued in CHF",
+    ],
+    dataModel:
+      "Transactions feed a lot ledger. The engine opens and closes lots under FIFO, LIFO or average cost (fees in the basis). Prisma maps the PostgreSQL schema; Zod validates imports; amounts use decimal.js. Prices are stored in CHF, EUR and USD; portfolio equity is valued in CHF.",
+    improvements: [
+      "Import adapters for exchange CSV formats beyond Kraken.",
+      "More Vitest cases around fees paid in a different asset than the trade.",
+    ],
+    image: {
+      src: "/images/projects/crypto-tracker",
+      width: 1280,
+      height: 800,
+      alt: "Crypto Tracker dashboard showing total equity, profit, ROI, realized and unrealized profit and loss, and holdings in CHF",
+    },
+    repoUrl: "https://github.com/NikTailTech/crypto-tracker",
+  },
+  {
+    id: "finance-tracker",
+    name: "Finance Tracker",
+    outcome:
+      "Self-hosted finance app for an Italian–Swiss setup, with EUR and CHF accounts and balances derived from a ledger.",
+    role: "Personal project",
+    year: "2026",
+    // TODO(user): add a short demo GIF or video if available.
+    // Kubernetes here means manifests for a self-hosted / homelab deploy, not a managed production cluster.
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Zod", "decimal.js", "Docker", "Kubernetes"],
+    problem:
+      "With EUR and CHF accounts split into budget envelopes, money moves between accounts, envelopes and currencies every month. Counting those moves as income or spending distorts the numbers.",
+    approach:
+      "A ledger model where every balance is computed from transactions and transfers, never stored. Transfers and EUR–CHF conversions are their own entity, separate from income and expenses.",
+    result:
+      "A dashboard with FX-aware net worth and balances per account and envelope, deployable with Docker Compose or on self-hosted Kubernetes with health checks and persistent PostgreSQL. Personal project; not a bank-grade ledger.",
+    decisions: [
+      "Ledger-based balances: no stored totals that can drift out of sync",
+      "Amounts stored as Decimal(19,4) and handled with decimal.js",
+      "EUR–CHF conversions use a configurable rate and never count as income or expense",
+      "Standalone Next.js build with Docker Compose and Kubernetes manifests, probed on /api/health",
+    ],
+    dataModel:
+      "Accounts hold envelopes. Income and expense transactions post to an envelope. Transfers and EUR–CHF conversions are a separate entity and never count as income or expense. Balances are derived from the ledger, never stored as totals.",
+    diagram: `Account (EUR | CHF)
+  └── Envelope (Needs | Play | Investment | Savings)
+
+Income / expense  →  posts to an envelope
+Transfer / FX     →  separate entity (not income or expense)
+Balance           =  sum(ledger entries)  // never stored`,
+    improvements: [
+      "Richer reporting beyond the dashboard balances per account and envelope.",
+      "Clearer operator docs for the Docker Compose and Kubernetes manifests outside this homelab.",
+    ],
+    image: {
+      src: "/images/projects/finance-tracker",
+      width: 1280,
+      height: 800,
+      alt: "Finance Tracker dashboard showing EUR and CHF account totals, each account split into Needs, Play, Investment and Savings",
+    },
+    repoUrl: "https://github.com/NikTailTech/finance-tracker",
+  },
+  {
     id: "arischiogatti",
     name: "Arischiogatti",
     outcome: "Public website for a cat-rescue association in Crema, designed and built end to end and donated.",
@@ -219,64 +296,6 @@ export const projects: Project[] = [
       alt: "Arischiogatti home page: a tabby cat photo behind the headline “Ogni zampa merita una seconda occasione” and a button to meet the cats",
     },
     liveUrl: "https://arischiogatti.it/",
-  },
-  {
-    id: "crypto-tracker",
-    name: "Crypto Tracker",
-    outcome:
-      "Self-hosted portfolio tracker that turns raw crypto transactions into cost basis, profit and loss, and a yearly tax report.",
-    role: "Personal project",
-    year: "2026",
-    // TODO(user): add a short demo GIF or video if available.
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Zod", "decimal.js", "Recharts", "Vitest"],
-    problem:
-      "Working out cost basis by hand breaks down once swaps, transfers, staking rewards and fees paid in other assets pile up, and the answer depends on the accounting method.",
-    approach:
-      "A cost-basis engine replays transactions in date order and builds lots under FIFO, LIFO or average cost, fed by Kraken CSV imports and Kraken's public price ticker.",
-    result:
-      "Side-by-side strategy comparison, realized and unrealized profit and loss, and a yearly tax report exported to CSV or JSON. The engine, CSV import and tax report have Vitest tests.",
-    decisions: [
-      "Cost-basis engine with FIFO, LIFO and average cost, fees included in the basis",
-      "decimal.js for every amount, so money math never uses floating point",
-      "PostgreSQL as the source of truth; JSON backups are only an interchange format",
-      "Prices stored in CHF, EUR and USD; portfolio valued in CHF",
-    ],
-    image: {
-      src: "/images/projects/crypto-tracker",
-      width: 1280,
-      height: 800,
-      alt: "Crypto Tracker dashboard showing total equity, profit, ROI, realized and unrealized profit and loss, and holdings in CHF",
-    },
-    repoUrl: "https://github.com/NikTailTech/crypto-tracker",
-  },
-  {
-    id: "finance-tracker",
-    name: "Finance Tracker",
-    outcome:
-      "Self-hosted finance app for an Italian–Swiss setup, with EUR and CHF accounts and balances derived from a ledger.",
-    role: "Personal project",
-    year: "2026",
-    // TODO(user): add a short demo GIF or video if available.
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Zod", "decimal.js", "Docker", "Kubernetes"],
-    problem:
-      "With EUR and CHF accounts split into budget envelopes, money moves between accounts, envelopes and currencies every month. Counting those moves as income or spending distorts the numbers.",
-    approach:
-      "A ledger model where every balance is computed from transactions and transfers, never stored. Transfers and EUR–CHF conversions are their own entity, separate from income and expenses.",
-    result:
-      "A dashboard with FX-aware net worth and balances per account and envelope, deployable with Docker Compose or on Kubernetes with health checks and persistent PostgreSQL.",
-    decisions: [
-      "Ledger-based balances: no stored totals that can drift out of sync",
-      "Amounts stored as Decimal(19,4) and handled with decimal.js",
-      "EUR–CHF conversions use a configurable rate and never count as income or expense",
-      "Standalone Next.js build with Docker Compose and Kubernetes manifests, probed on /api/health",
-    ],
-    image: {
-      src: "/images/projects/finance-tracker",
-      width: 1280,
-      height: 800,
-      alt: "Finance Tracker dashboard showing EUR and CHF account totals, each account split into Needs, Play, Investment and Savings",
-    },
-    repoUrl: "https://github.com/NikTailTech/finance-tracker",
   },
 ];
 
