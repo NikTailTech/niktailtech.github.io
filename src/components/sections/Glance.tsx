@@ -28,7 +28,7 @@ export function Glance({ locale }: { locale: Locale }) {
         ))}
       </ul>
 
-      <p className="mt-6 text-sm text-fg-muted">{glance.also}</p>
+      {glance.also ? <p className="mt-6 text-sm text-fg-muted">{glance.also}</p> : null}
     </Section>
   );
 }

@@ -10,6 +10,7 @@ export type Dictionary = {
     about: string;
     experience: string;
     skills: string;
+    certifications: string;
     projects: string;
     contact: string;
     primary: string;
@@ -54,11 +55,16 @@ export type Dictionary = {
     educationHeading: string;
     languagesHeading: string;
   };
+  certifications: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    credential: string;
+  };
   skills: {
     eyebrow: string;
     title: string;
     description: string;
-    alsoOnCv: string;
   };
   projects: {
     eyebrow: string;
@@ -66,6 +72,7 @@ export type Dictionary = {
     description: string;
     visitSite: string;
     repository: string;
+    ciStatus: string;
     problem: string;
     approach: string;
     result: string;
@@ -80,6 +87,7 @@ export type Dictionary = {
     eyebrow: string;
     reachOut: string;
     emailMe: string;
+    downloadCv: string;
     copyEmail: string;
     copied: string;
   };

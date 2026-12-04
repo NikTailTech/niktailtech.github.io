@@ -5,9 +5,11 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getDictionary } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/types";
 
+const accentTierIds = new Set(["languages", "frontend", "backend", "databases", "testing"]);
+
 export function Skills({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
-  const { alsoOnCv, skillTiers } = getContent(locale);
+  const { skillTiers } = getContent(locale);
 
   return (
     <Section id="skills" labelledBy="skills-heading">
@@ -28,20 +30,13 @@ export function Skills({ locale }: { locale: Locale }) {
             <ul className="mt-5 flex flex-wrap gap-2">
               {tier.skills.map((skill) => (
                 <li key={skill}>
-                  <Badge tone={tier.id === "daily" ? "accent" : "neutral"}>{skill}</Badge>
+                  <Badge tone={accentTierIds.has(tier.id) ? "accent" : "neutral"}>{skill}</Badge>
                 </li>
               ))}
             </ul>
           </article>
         ))}
       </div>
-
-      <p className="mt-6 text-sm leading-relaxed text-fg-muted">
-        <span className="font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">
-          {t.skills.alsoOnCv}:
-        </span>{" "}
-        {alsoOnCv.join(", ")}
-      </p>
     </Section>
   );
 }

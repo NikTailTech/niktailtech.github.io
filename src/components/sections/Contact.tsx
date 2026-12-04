@@ -1,4 +1,4 @@
-import { Mail } from "lucide-react";
+import { Download, Mail } from "lucide-react";
 import { getContent } from "@/data/content";
 import { CopyEmailButton } from "@/components/contact/CopyEmailButton";
 import { Button } from "@/components/ui/Button";
@@ -10,7 +10,7 @@ import type { Locale } from "@/i18n/types";
 
 export function Contact({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
-  const { contact, person, socialLinks } = getContent(locale);
+  const { contact, cvDocument, person, socialLinks } = getContent(locale);
   const mailto = `mailto:${person.email}?subject=${encodeURIComponent(contact.mailtoSubject)}&body=${encodeURIComponent(contact.mailtoBody)}`;
 
   return (
@@ -62,6 +62,12 @@ export function Contact({ locale }: { locale: Locale }) {
               <Mail className="h-4 w-4" aria-hidden />
               {t.contact.emailMe}
             </Button>
+            {cvDocument.available ? (
+              <Button href={cvDocument.path} variant="secondary" download>
+                <Download className="h-4 w-4" aria-hidden />
+                {t.contact.downloadCv}
+              </Button>
+            ) : null}
             <CopyEmailButton
               email={person.email}
               label={t.contact.copyEmail}

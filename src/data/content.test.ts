@@ -42,14 +42,14 @@ describe("CV consistency", () => {
         end: null,
       },
       {
-        company: "SL Technology s.r.l.",
+        company: "SL Technology SRL",
         title: "Full Stack Web Developer",
         location: "Crema, Italy",
         start: "2023-02",
         end: "2025-05",
       },
       {
-        company: "Zucchetti S.p.A.",
+        company: "Zucchetti",
         title: "Full Stack Developer",
         location: "Lodi, Italy",
         start: "2022-10",
@@ -83,21 +83,28 @@ describe("CV consistency", () => {
 
 describe("positioning copy", () => {
   it("keeps At a glance to four lines", () => {
-    expect(cv.glance.areas.length + 1).toBeLessThanOrEqual(4);
+    const alsoLine = cv.glance.also ? 1 : 0;
+    expect(cv.glance.areas.length + alsoLine).toBeLessThanOrEqual(4);
   });
 
-  it("keeps About between 120 and 150 words", () => {
+  it("keeps About between 120 and 190 words", () => {
     const words = cv.about.paragraphs.join(" ").split(/\s+/).filter(Boolean).length;
     expect(words).toBeGreaterThanOrEqual(120);
-    expect(words).toBeLessThanOrEqual(150);
+    expect(words).toBeLessThanOrEqual(190);
   });
 
   it("lists every skill once, with no bare Java or C/C++", () => {
-    const all = [...cv.skillTiers.flatMap((tier) => tier.skills), ...cv.alsoOnCv];
+    const all = cv.skillTiers.flatMap((tier) => tier.skills);
     const normalized = all.map((s) => s.toLowerCase().replace(/\s+/g, ""));
     expect(new Set(normalized).size).toBe(normalized.length);
     expect(all.filter((s) => /\bjava\b/i.test(s))).toEqual([]);
     expect(all.some((s) => /^c(\+\+)?$/i.test(s))).toBe(false);
+  });
+
+  it("does not claim the Franklin website launched", () => {
+    const franklin = cv.experience.find((item) => item.id === "franklin-switzerland");
+    expect(franklin?.bullets.some((b) => /paused before launch/i.test(b))).toBe(true);
+    expect(cv.about.paragraphs.join(" ")).toMatch(/paused before launch/i);
   });
 });
 
@@ -108,6 +115,9 @@ describe("Italian translation", () => {
     expect(Object.keys(cvIt.experience).sort()).toEqual(cv.experience.map((e) => e.id).sort());
     expect(Object.keys(cvIt.projects).sort()).toEqual(cv.projects.map((p) => p.id).sort());
     expect(Object.keys(cvIt.education).sort()).toEqual(cv.education.map((e) => e.id).sort());
+    expect(Object.keys(cvIt.certifications).sort()).toEqual(
+      cv.certifications.map((c) => c.id).sort(),
+    );
     expect(Object.keys(cvIt.skillTiers).sort()).toEqual(cv.skillTiers.map((t) => t.id).sort());
     for (const item of cv.experience) {
       const tr = cvIt.experience[item.id];
@@ -124,19 +134,22 @@ describe("Italian translation", () => {
     }
     expect(cv.projects.map((p) => p.id)).toEqual([
       "crypto-tracker",
-      "finance-tracker",
       "arischiogatti",
+      "finance-tracker",
     ]);
     expect(cvIt.glance.areas.length).toBe(cv.glance.areas.length);
     for (const label of Object.keys(cvIt.skillLabels)) {
-      expect([...cv.skillTiers.flatMap((t) => t.skills), ...cv.alsoOnCv, ...cv.experience.flatMap((e) => e.technologies)]).toContain(label);
+      expect([
+        ...cv.skillTiers.flatMap((t) => t.skills),
+        ...cv.experience.flatMap((e) => e.technologies),
+      ]).toContain(label);
     }
 
     expect(italian.experience.map(({ company, title, start, end }) => ({ company, title, start, end }))).toEqual(
       cv.experience.map(({ company, title, start, end }) => ({ company, title, start, end })),
     );
-    expect(italian.projects.map((p) => [p.name, p.year, p.liveUrl, p.repoUrl])).toEqual(
-      cv.projects.map((p) => [p.name, p.year, p.liveUrl, p.repoUrl]),
+    expect(italian.projects.map((p) => [p.name, p.year, p.liveUrl, p.repoUrl, p.ciUrl])).toEqual(
+      cv.projects.map((p) => [p.name, p.year, p.liveUrl, p.repoUrl, p.ciUrl]),
     );
     expect(italian.person.name).toBe(cv.person.name);
   });

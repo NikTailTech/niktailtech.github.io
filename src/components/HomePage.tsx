@@ -1,4 +1,5 @@
 import { About } from "@/components/sections/About";
+import { Certifications } from "@/components/sections/Certifications";
 import { Contact } from "@/components/sections/Contact";
 import { Education } from "@/components/sections/Education";
 import { Experience } from "@/components/sections/Experience";
@@ -16,6 +17,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <About locale={locale} />
       <Experience locale={locale} />
       <Education locale={locale} />
+      <Certifications locale={locale} />
       <Skills locale={locale} />
       <Projects locale={locale} />
       <Contact locale={locale} />

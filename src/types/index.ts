@@ -57,6 +57,15 @@ export interface EducationItem {
   endYear: number;
 }
 
+export interface CertificationItem {
+  id: string;
+  name: string;
+  issuer: string;
+  /** e.g. "In progress" or a completion year */
+  status: string;
+  credentialUrl?: string;
+}
+
 export interface LanguageItem {
   name: string;
   /** ISO 639-1 code */
@@ -105,6 +114,7 @@ export interface Project {
   image: ProjectImage;
   liveUrl?: string;
   repoUrl?: string;
+  ciUrl?: string;
 }
 
 /**
@@ -115,13 +125,14 @@ export interface CvTranslation {
   country: string;
   languages: Record<string, { name: string; level: string }>;
   hero: { stack: string; valueProposition: string; workAuthorization: string; openTo: string };
-  glance: { areas: FocusArea[]; also: string };
+  glance: { areas: FocusArea[]; also?: string };
   about: { title: string; subtitle: string; paragraphs: string[] };
   skillTiers: Record<string, { title: string; description: string }>;
-  /** Skill names that contain prose, e.g. "REST and SOAP APIs" */
+  /** Skill names that contain prose, e.g. "REST APIs" */
   skillLabels: Record<string, string>;
   experience: Record<string, { location: string; context?: string; bullets: string[] }>;
   education: Record<string, { qualification: string; location: string }>;
+  certifications: Record<string, { name: string; issuer: string; status: string }>;
   projects: Record<
     string,
     {

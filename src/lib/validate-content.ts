@@ -11,7 +11,7 @@ export const experienceSchema = z.object({
   end: yearMonth.nullable(),
   location: nonEmpty,
   context: nonEmpty.optional(),
-  bullets: z.array(nonEmpty).min(1).max(4),
+  bullets: z.array(nonEmpty).min(1).max(5),
   technologies: z.array(nonEmpty).min(1),
   links: z.array(z.object({ label: nonEmpty, href: z.string().url() })).optional(),
 });
@@ -39,6 +39,7 @@ export const projectSchema = z.object({
   }),
   liveUrl: z.string().url().optional(),
   repoUrl: z.string().url().optional(),
+  ciUrl: z.string().url().optional(),
 });
 
 /** Copy that must never ship on the live page. */

@@ -20,7 +20,7 @@ export function personJsonLd(url: string, content: Content) {
       addressLocality: person.location.region,
       addressCountry: person.location.countryCode,
     },
-    knowsAbout: skillTiers.find((tier) => tier.id === "daily")?.skills ?? [],
+    knowsAbout: skillTiers.flatMap((tier) => tier.skills),
     knowsLanguage: person.languages.map((language) => ({
       "@type": "Language",
       name: language.name,

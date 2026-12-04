@@ -11,9 +11,9 @@ const english = {
   glance: cv.glance,
   about: cv.about,
   skillTiers: cv.skillTiers,
-  alsoOnCv: cv.alsoOnCv,
   experience: cv.experience,
   education: cv.education,
+  certifications: cv.certifications,
   projects: cv.projects,
   contact: cv.contact,
   seo: cv.seo,
@@ -44,13 +44,16 @@ function translate(tr: CvTranslation): Content {
       ...tr.skillTiers[tier.id],
       skills: tier.skills.map(label),
     })),
-    alsoOnCv: cv.alsoOnCv.map(label),
     experience: cv.experience.map((item) => ({
       ...item,
       ...tr.experience[item.id],
       technologies: item.technologies.map(label),
     })),
     education: cv.education.map((item) => ({ ...item, ...tr.education[item.id] })),
+    certifications: cv.certifications.map((item) => ({
+      ...item,
+      ...tr.certifications[item.id],
+    })),
     projects: cv.projects.map((project) => {
       const { imageAlt, ...prose } = tr.projects[project.id];
       return { ...project, ...prose, image: { ...project.image, alt: imageAlt } };

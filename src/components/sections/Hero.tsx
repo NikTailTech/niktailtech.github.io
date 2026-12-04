@@ -44,7 +44,7 @@ export function Hero({ locale }: { locale: Locale }) {
           <ul className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs text-fg-muted sm:text-sm">
             <li className="inline-flex items-center gap-1.5 text-fg">
               <MapPin className="h-4 w-4 text-accent-ink" aria-hidden />
-              {t.hero.basedIn} {person.location.region}, {person.location.country}
+              {t.hero.basedIn} {person.location.region}, {person.location.country} (CET)
             </li>
             {facts.map((fact) => (
               <li key={fact} className="inline-flex w-full items-center gap-3 sm:w-auto">

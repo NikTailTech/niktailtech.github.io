@@ -15,7 +15,7 @@ describe("SEO metadata", () => {
 
   it("keeps the description within 155 characters, focused on the primary role", () => {
     expect(seo.description.length).toBeLessThanOrEqual(155);
-    expect(seo.description).toMatch(/backend-leaning full stack engineer/i);
+    expect(seo.description).toMatch(/Full Stack Engineer/);
     expect(seo.description).toMatch(/TypeScript/);
     expect(seo.description).not.toMatch(/web3|nft|3d|blockchain/i);
   });
@@ -51,7 +51,7 @@ describe("Person JSON-LD", () => {
     expect(data).toMatchObject({
       "@type": "Person",
       name: "Nicholas Codazzi",
-      jobTitle: "Backend-leaning Full Stack Engineer",
+      jobTitle: "Full Stack Engineer",
       address: { addressLocality: "Ticino", addressCountry: "CH" },
       worksFor: { name: "Franklin Switzerland" },
     });

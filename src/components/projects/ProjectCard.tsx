@@ -163,6 +163,18 @@ export function ProjectCard({ project, t }: { project: Project; t: Dictionary })
               <span className="sr-only">: {project.name}</span>
             </a>
           ) : null}
+          {project.ciUrl ? (
+            <a
+              href={project.ciUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-6 items-center gap-2 text-sm font-medium text-fg hover:text-accent-ink"
+            >
+              <ExternalLink className="h-4 w-4" aria-hidden />
+              {t.projects.ciStatus}
+              <span className="sr-only">: {project.name}</span>
+            </a>
+          ) : null}
         </div>
       </div>
     </article>
